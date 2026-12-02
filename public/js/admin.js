@@ -54,7 +54,11 @@
       showLogin();
       throw Object.assign(new Error('Sessão expirada. Entre novamente.'), { status: 401 });
     }
-    if (!res.ok) throw Object.assign(new Error((data && data.error) || 'Erro de conexão.'), { status: res.status });
+    if (!res.ok) {
+      const msg = (data && data.error) ||
+        `O servidor do site não respondeu (código ${res.status}). As "functions" do Netlify provavelmente não foram publicadas: veja o README, seção "Como publicar".`;
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
     return data;
   }
 

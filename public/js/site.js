@@ -38,7 +38,10 @@
     const res = await fetch(path, options);
     let data = null;
     try { data = await res.json(); } catch { /* sem corpo */ }
-    if (!res.ok) throw Object.assign(new Error((data && data.error) || 'Erro de conexão.'), { status: res.status });
+    if (!res.ok) {
+      const msg = (data && data.error) || `Não foi possível falar com o servidor (código ${res.status}). Tente novamente em instantes.`;
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
     return data;
   }
 
