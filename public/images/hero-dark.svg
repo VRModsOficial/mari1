@@ -1,0 +1,48 @@
+<svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="60%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#5A3347"/>
+      <stop offset="100%" stop-color="#1F1720"/>
+    </radialGradient>
+    <linearGradient id="lashGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD4E6"/>
+      <stop offset="100%" stop-color="#F2A6C2"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="600" fill="url(#glow)"/>
+
+  <!-- sparkles -->
+  <g fill="#F7B8D2" opacity="0.7">
+    <circle cx="90" cy="90" r="3"/>
+    <circle cx="610" cy="130" r="4"/>
+    <circle cx="560" cy="500" r="3"/>
+    <circle cx="80" cy="470" r="3.5"/>
+    <path d="M620 340 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
+  </g>
+
+  <!-- eye illustration -->
+  <g transform="translate(90,230)">
+    <path d="M0 90 C 110 -10, 410 -10, 520 90 C 410 190, 110 190, 0 90 Z"
+          fill="none" stroke="url(#lashGrad)" stroke-width="3"/>
+    <circle cx="260" cy="90" r="58" fill="#120D14"/>
+    <circle cx="260" cy="90" r="58" fill="none" stroke="#F2A6C2" stroke-width="2"/>
+    <circle cx="278" cy="70" r="16" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="300" cy="100" r="7" fill="#FFFFFF" opacity="0.5"/>
+
+    <!-- long dramatic lashes -->
+    <g stroke="url(#lashGrad)" stroke-linecap="round">
+      <path d="M38 72 L 6 36" stroke-width="5"/>
+      <path d="M78 42 L 58 -6" stroke-width="6"/>
+      <path d="M128 18 L 118 -36" stroke-width="7"/>
+      <path d="M185 2 L 182 -46" stroke-width="7.5"/>
+      <path d="M245 -6 L 248 -54" stroke-width="8"/>
+      <path d="M305 -6 L 312 -52" stroke-width="7.5"/>
+      <path d="M362 2 L 374 -42" stroke-width="7"/>
+      <path d="M415 18 L 432 -28" stroke-width="6"/>
+      <path d="M462 42 L 486 2" stroke-width="5"/>
+      <path d="M495 72 L 524 40" stroke-width="4"/>
+    </g>
+
+    <path d="M38 118 C 150 165, 370 165, 482 118" fill="none" stroke="#F2A6C2" stroke-width="2" opacity="0.45"/>
+  </g>
+</svg>

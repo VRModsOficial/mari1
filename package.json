@@ -1,0 +1,10 @@
+{
+  "name": "maria-lash-designer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site de agendamento de cílios com painel admin (Netlify Functions + Netlify Blobs).",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.8"
+  }
+}

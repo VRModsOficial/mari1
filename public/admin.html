@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Maria Lash Designer</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF1F8E">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <img src="images/logo.jpg" alt="Maria Lash Designer" class="login-logo">
+    <h1>Painel da Maria</h1>
+    <p class="muted">Entre para gerenciar horários, estilos e preços.</p>
+    <div class="field">
+      <label for="username">Usuário</label>
+      <input type="text" id="username" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">Senha</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+    </div>
+    <p class="form-msg error" id="loginMsg" role="alert"></p>
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Entrar</button>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="a-header">
+    <div class="a-header-inner">
+      <img src="images/logo.jpg" alt="" class="a-logo">
+      <strong class="a-title">Painel <span>Maria Lash Designer</span></strong>
+      <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Ver site</a>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sair</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button role="tab" data-tab="bookings" class="active">Agendamentos <span class="count" id="countBookings">0</span></button>
+      <button role="tab" data-tab="slots">Horários <span class="count" id="countSlots">0</span></button>
+      <button role="tab" data-tab="services">Estilos e preços</button>
+      <button role="tab" data-tab="settings">Configurações</button>
+    </nav>
+  </header>
+
+  <main class="a-main">
+
+    <!-- AGENDAMENTOS -->
+    <section id="tab-bookings" class="tab-panel">
+      <div class="panel-head">
+        <h2>Agendamentos</h2>
+        <select id="bookingFilter" aria-label="Filtrar agendamentos">
+          <option value="upcoming">Próximos</option>
+          <option value="past">Já passaram</option>
+          <option value="all">Todos</option>
+        </select>
+      </div>
+      <div id="bookingsList" class="list"></div>
+    </section>
+
+    <!-- HORÁRIOS -->
+    <section id="tab-slots" class="tab-panel" hidden>
+      <div class="card">
+        <h2>Adicionar horários disponíveis</h2>
+        <p class="muted small">Escolha um ou mais dias e marque os horários em que você consegue atender.</p>
+
+        <div class="field">
+          <label for="slotDate">1. Dia(s)</label>
+          <div class="row">
+            <input type="date" id="slotDate">
+            <button class="btn btn-ghost btn-sm" type="button" id="addDateBtn">+ Adicionar dia</button>
+          </div>
+          <div class="chips" id="dateChips"></div>
+        </div>
+
+        <div class="field">
+          <label>2. Horários</label>
+          <div class="row">
+            <select id="stepSelect" aria-label="Intervalo entre horários">
+              <option value="60">Intervalo de 1 hora</option>
+              <option value="30">Intervalo de 30 min</option>
+              <option value="90">Intervalo de 1h30</option>
+              <option value="120">Intervalo de 2 horas</option>
+            </select>
+            <input type="time" id="customTime" aria-label="Outro horário">
+            <button class="btn btn-ghost btn-sm" type="button" id="addTimeBtn">+ Outro horário</button>
+          </div>
+          <div class="chips toggles" id="timeChips"></div>
+        </div>
+
+        <p class="form-msg" id="slotMsg" role="status"></p>
+        <button class="btn btn-primary" type="button" id="createSlotsBtn">Adicionar horários</button>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2>Horários livres</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="clearPastBtn" hidden>Limpar horários passados</button>
+        </div>
+        <div id="slotsList"></div>
+      </div>
+    </section>
+
+    <!-- ESTILOS E PREÇOS -->
+    <section id="tab-services" class="tab-panel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Estilos e preços</h2>
+          <p class="muted small">Troque a foto, o nome, o preço e dê desconto. Depois toque em <b>Salvar alterações</b>.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="addServiceBtn">+ Novo estilo</button>
+      </div>
+      <div id="servicesList" class="service-edit-list"></div>
+      <div class="save-bar" id="saveBar" hidden>
+        <span>Você tem alterações não salvas.</span>
+        <button class="btn btn-primary" type="button" id="saveServicesBtn">Salvar alterações</button>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="tab-settings" class="tab-panel" hidden>
+      <form class="card" id="settingsForm">
+        <h2>Contato e aviso do site</h2>
+        <div class="field">
+          <label for="setWhats">WhatsApp (com DDD)</label>
+          <input type="tel" id="setWhats" placeholder="(11) 91234-5678" maxlength="20">
+          <small>Aparece um botão de WhatsApp no site e na confirmação do agendamento. Deixe vazio para esconder.</small>
+        </div>
+        <div class="field">
+          <label for="setInsta">Instagram</label>
+          <input type="text" id="setInsta" placeholder="@seuusuario" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="setBanner">Aviso no topo do site (promoção, recado...)</label>
+          <input type="text" id="setBanner" placeholder="Ex.: Promoção de fim de ano: 15% de desconto no Volume Russo!" maxlength="140">
+          <small>Deixe vazio para não mostrar nenhum aviso.</small>
+        </div>
+        <p class="form-msg" id="settingsMsg" role="status"></p>
+        <button class="btn btn-primary" type="submit">Salvar configurações</button>
+      </form>
+
+      <div class="card">
+        <h2>Segurança do painel</h2>
+        <p class="muted small">Para trocar o usuário ou a senha, abra o painel do Netlify do seu site, vá em <b>Site configuration → Environment variables</b> e altere <code>ADMIN_USER</code> e <code>ADMIN_PASSWORD</code>. Depois faça um novo deploy. A sessão fecha sozinha após 8 horas e, depois de 5 senhas erradas, o acesso é bloqueado por 15 minutos.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

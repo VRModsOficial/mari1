@@ -1,0 +1,17 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="58" fill="#FFF5F8"/>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#F2A6C2" stroke-width="2"/>
+  <path d="M20 66 C 36 44, 84 44, 100 66" fill="none" stroke="#D6578C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M20 66 C 36 84, 84 84, 100 66" fill="none" stroke="#D6578C" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+  <!-- lashes -->
+  <g stroke="#B23C6B" stroke-width="3" stroke-linecap="round">
+    <path d="M30 63 L 22 50"/>
+    <path d="M40 57 L 34 42"/>
+    <path d="M52 53 L 49 37"/>
+    <path d="M60 52 L 60 35"/>
+    <path d="M68 53 L 71 37"/>
+    <path d="M80 57 L 86 42"/>
+    <path d="M90 63 L 98 50"/>
+  </g>
+  <circle cx="60" cy="66" r="7" fill="#B23C6B"/>
+</svg>
